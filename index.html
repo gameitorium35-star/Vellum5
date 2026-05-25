@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vellum — Themes for Claude & ChatGPT</title>
+  <meta name="description" content="44 handcrafted themes for Claude and ChatGPT. Animated backgrounds, dark modes, and living wallpapers for your AI workspace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --border: #1e1e22;
+      --text: #f0eff1;
+      --muted: #8a8a8e;
+      --dim: #4a4a50;
+      --accent: #d4a574;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── NAV ── */
+    nav {
+      padding: 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      font-size: 18px; font-weight: 600; letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      font-size: 13px; color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--text); color: var(--bg);
+      padding: 8px 18px; border-radius: 8px;
+      font-weight: 500; font-size: 13px;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 600;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--muted); font-weight: 300; }
+    .hero p {
+      font-size: 17px; color: var(--muted);
+      max-width: 520px; margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; border: none;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--muted); }
+
+    /* ── THEME GRID ── */
+    .themes {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 40px;
+    }
+    .section-head h2 {
+      font-size: 32px; font-weight: 600; letter-spacing: -1px;
+    }
+    .section-head p { font-size: 14px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 2px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .cell {
+      aspect-ratio: 1;
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .cell:hover { transform: scale(1.06); z-index: 2; }
+    .cell-name {
+      position: absolute; bottom: 4px; left: 5px;
+      font-family: 'DM Mono', monospace;
+      font-size: 7px; letter-spacing: 0.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .cell-pro {
+      position: absolute; top: 3px; right: 3px;
+      font-family: 'DM Mono', monospace;
+      font-size: 6px; letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0,0,0,0.45);
+      padding: 1px 4px; border-radius: 3px;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .feature {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .feature-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: var(--accent);
+      letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .feature h3 {
+      font-size: 18px; font-weight: 600; letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .feature p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing .section-head { margin-bottom: 40px; }
+    .pricing .section-head p { max-width: 400px; }
+
+    .price-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .price-card {
+      background: var(--bg);
+      padding: 36px 28px;
+      display: flex; flex-direction: column;
+    }
+    .price-card.featured { background: var(--surface); }
+    .price-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--dim); margin-bottom: 8px;
+    }
+    .price-label.pop { color: var(--accent); }
+    .price-name {
+      font-size: 22px; font-weight: 600; letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .price-amount {
+      font-size: 48px; font-weight: 600; letter-spacing: -2px;
+      line-height: 1; margin-bottom: 4px;
+    }
+    .price-period {
+      font-size: 13px; color: var(--muted); margin-bottom: 28px;
+    }
+    .price-list {
+      list-style: none; flex: 1; margin-bottom: 28px;
+    }
+    .price-list li {
+      padding: 8px 0;
+      font-size: 13.5px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .price-list li:last-child { border-bottom: 1px solid var(--border); }
+    .price-btn {
+      display: block; text-align: center;
+      padding: 12px; border-radius: 10px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--text);
+    }
+    .price-btn:hover { background: var(--surface); border-color: var(--muted); }
+    .price-btn.primary {
+      background: var(--text); color: var(--bg); border-color: var(--text);
+    }
+    .price-btn.primary:hover { opacity: 0.88; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px 0;
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 13px; color: var(--dim);
+    }
+    footer a { color: var(--muted); margin-left: 24px; }
+    footer a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .features, .price-cards { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(6, 1fr); }
+      .hero { padding: 60px 0; }
+      footer { flex-direction: column; gap: 12px; }
+      footer a { margin-left: 0; margin-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <nav>
+      <span class="nav-brand">Vellum</span>
+      <div class="nav-links">
+        <a href="#themes">Themes</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://chrome.google.com/webstore" target="_blank" class="nav-cta">Add to Chrome</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-tag">Chrome Extension</div>
+      <h1>Themes for <span>Claude</span><br>& <span>ChatGPT</span>.</h1>
+      <p>44 handcrafted themes with animated backgrounds. From subtle dark modes to falling cherry blossoms, northern lights, and a tiny T-Rex runner.</p>
+      <div class="hero-buttons">
+        <a href="https://chrome.google.com/webstore" target="_blank" class="btn btn-primary">Add to Chrome — Free</a>
+        <a href="#themes" class="btn btn-outline">Browse themes</a>
+      </div>
+    </section>
+
+    <section class="themes" id="themes">
+      <div class="section-head">
+        <h2>All 44 themes</h2>
+        <p>12 free, 32 Pro</p>
+      </div>
+      <div class="grid" id="theme-grid"></div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-num">01</div>
+        <h3>One click.</h3>
+        <p>Pick a theme and it applies instantly. Sidebar, composer, buttons, scrollbars. The entire interface updates.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-num">02</div>
+        <h3>Animated backgrounds.</h3>
+        <p>Cherry blossoms, northern lights, falling rain, a retro synthwave grid. Subtle enough to work with, striking enough to enjoy.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-num">03</div>
+        <h3>Zero data collected.</h3>
+        <p>No tracking, no analytics, no telemetry. Runs entirely in your browser. Your theme syncs through Chrome, nothing else.</p>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="section-head">
+        <div>
+          <h2>Pricing</h2>
+          <p>Start free. Upgrade if twelve themes aren't enough.</p>
+        </div>
+      </div>
+      <div class="price-cards">
+        <div class="price-card">
+          <div class="price-label">Free</div>
+          <div class="price-name">Starter</div>
+          <div class="price-amount">$0</div>
+          <div class="price-period">Forever, no card needed</div>
+          <ul class="price-list">
+            <li>12 refined themes</li>
+            <li>Claude & ChatGPT</li>
+            <li>Syncs across devices</li>
+            <li>No tracking</li>
+          </ul>
+          <a href="https://chrome.google.com/webstore" target="_blank" class="price-btn">Add to Chrome</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-label pop">Most popular</div>
+          <div class="price-name">Pro Monthly</div>
+          <div class="price-amount">$2.99</div>
+          <div class="price-period">Per month, cancel any time</div>
+          <ul class="price-list">
+            <li>All 44 themes</li>
+            <li>Animated backgrounds</li>
+            <li>Future themes included</li>
+            <li>Cancel any time</li>
+          </ul>
+          <button onclick="checkout('monthly')" class="price-btn primary">Get Pro</button>
+        </div>
+        <div class="price-card">
+          <div class="price-label">Best value</div>
+          <div class="price-name">Lifetime</div>
+          <div class="price-amount">$24.99</div>
+          <div class="price-period">One payment, yours forever</div>
+          <ul class="price-list">
+            <li>Everything in Pro</li>
+            <li>All future themes</li>
+            <li>Save 70% over time</li>
+            <li>14-day refund</li>
+          </ul>
+          <button onclick="checkout('lifetime')" class="price-btn">Get Lifetime</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Vellum</span>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:supportvellumapp@gmail.com">Contact</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function checkout(plan) {
+      const urls = {
+        monthly: 'https://vellumm.lemonsqueezy.com/checkout/buy/51da6c18-000c-4a04-9f5c-3c3ca24ae1ef',
+        lifetime: 'https://vellumm.lemonsqueezy.com/checkout/buy/55263718-6b17-4ebe-8f51-e09f96d72b5f'
+      };
+      window.open(urls[plan], '_blank');
+    }
+
+    const themes = [
+      {n:'Default',c:'linear-gradient(135deg,#1a1a1a,#2a2a2a)'},
+      {n:'Graphite',c:'linear-gradient(135deg,#161616,#2a2a2a)'},
+      {n:'Sage',c:'linear-gradient(135deg,#161a17,#2a3528)'},
+      {n:'Oat',c:'linear-gradient(135deg,#1a1816,#3a2d1f)'},
+      {n:'Slate',c:'linear-gradient(135deg,#13171c,#2a3540)'},
+      {n:'Drift',c:'linear-gradient(135deg,#0a0e18,#28324a)'},
+      {n:'Carbon',c:'linear-gradient(135deg,#0e0e0e,#2c2c2c)'},
+      {n:'Plum',c:'linear-gradient(135deg,#14101c,#3a2c5a)'},
+      {n:'Mocha',c:'linear-gradient(135deg,#161210,#3a2a1e)'},
+      {n:'Ember',c:'linear-gradient(135deg,#141008,#e8a44c)'},
+      {n:'Fog',c:'linear-gradient(135deg,#101214,#4a5060)'},
+      {n:'Pine',c:'linear-gradient(135deg,#0a100c,#2a4a30)'},
+      {n:'Sakura',c:'linear-gradient(135deg,#1a0f18,#4a2538)',p:1},
+      {n:'Aurora',c:'linear-gradient(135deg,#050d1a,#1a4a4a 50%,#4a2a5a)',p:1},
+      {n:'Midnight',c:'radial-gradient(circle,#2a3070,#06080f)',p:1},
+      {n:'Matrix',c:'linear-gradient(135deg,#000800,#003300)',p:1},
+      {n:'Forest',c:'linear-gradient(135deg,#0a1a0c,#1f4a28)',p:1},
+      {n:'Synthwave',c:'linear-gradient(180deg,#1a0a2e,#ff71ce 60%,#1a0218)',p:1},
+      {n:'Inferno',c:'linear-gradient(0deg,#ff6b35,#1a0805)',p:1},
+      {n:'Galaxy',c:'radial-gradient(circle at 60% 40%,#4a3a8a,#050514)',p:1},
+      {n:'Glacier',c:'linear-gradient(135deg,#0a1620,#7dd3fc)',p:1},
+      {n:'Vapor',c:'linear-gradient(135deg,#1a0a2e,#ff6ec7 50%,#7dd3fc)',p:1},
+      {n:'Velvet',c:'radial-gradient(circle at 70% 30%,#c084fc,#14081a)',p:1},
+      {n:'Ocean',c:'linear-gradient(180deg,#051420,#06b6d4)',p:1},
+      {n:'Neon',c:'radial-gradient(circle at 30% 50%,#ec4899,#0a0814)',p:1},
+      {n:'Cosmos',c:'radial-gradient(circle,#4f46e5,#000208)',p:1},
+      {n:'Dino',c:'linear-gradient(180deg,#181818,#2d2d2d)',p:1},
+      {n:'Stardust',c:'radial-gradient(#4a5878,#050810)',p:1},
+      {n:'Constel.',c:'radial-gradient(#4a6090,#06080f)',p:1},
+      {n:'Rainfall',c:'linear-gradient(180deg,#0a0f14,#67e8f9)',p:1},
+      {n:'Fireflies',c:'radial-gradient(circle at 70% 60%,#fde047,#0a0d0a)',p:1},
+      {n:'Lava',c:'linear-gradient(0deg,#ff6b00,#1a0808)',p:1},
+      {n:'Nebula',c:'radial-gradient(circle at 60% 40%,#d8b4fe,#050214)',p:1},
+      {n:'Storm',c:'linear-gradient(180deg,#050a14,#404a68)',p:1},
+      {n:'Mountains',c:'linear-gradient(180deg,#1a2540,#404a65)',p:1},
+      {n:'Lantern',c:'radial-gradient(circle at 50% 70%,#fbbf24,#0e0606)',p:1},
+      {n:'Vortex',c:'radial-gradient(circle,#a78bfa,#08041a)',p:1},
+      {n:'Origami',c:'linear-gradient(135deg,#0a0a14,#2a3050 50%,#0a0a14)',p:1},
+      {n:'Halo',c:'radial-gradient(circle at 50% 30%,#fde68a,#0a0a14)',p:1},
+      {n:'Twilight',c:'linear-gradient(180deg,#0a0518,#fcd34d)',p:1},
+      {n:'Petal',c:'linear-gradient(135deg,#0e0810,#fbb6ce 70%,#4a2840)',p:1},
+      {n:'Supernova',c:'radial-gradient(circle,#f59e0b,#08040a)',p:1},
+      {n:'Raindrop',c:'radial-gradient(circle at 40% 40%,#38bdf8,#080e14)',p:1},
+      {n:'Northern',c:'linear-gradient(180deg,#020c08,#4ade80 40%,#081a10)',p:1},
+    ];
+
+    const grid = document.getElementById('theme-grid');
+    themes.forEach(t => {
+      const d = document.createElement('div');
+      d.className = 'cell';
+      d.style.background = t.c;
+      d.innerHTML = `<span class="cell-name">${t.n}</span>${t.p ? '<span class="cell-pro">Pro</span>' : ''}`;
+      grid.appendChild(d);
+    });
+  </script>
+
+</body>
+</html>
